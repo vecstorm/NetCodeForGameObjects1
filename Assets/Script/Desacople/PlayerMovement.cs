@@ -1,4 +1,3 @@
-using Unity.Cinemachine;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -21,7 +20,6 @@ public class PlayerMovement : MonoBehaviour
 
     private bool movementLocked = false;
 
-    [SerializeField] Transform camera;
     private float cameraYaw;
 
 
@@ -96,8 +94,9 @@ public class PlayerMovement : MonoBehaviour
 
         rb.linearVelocity = new Vector3( targetVelocity.x, rb.linearVelocity.y, targetVelocity.z);
 
-        if (moveDirection.sqrMagnitude > 0.01f)
-            transform.rotation = Quaternion.LookRotation(moveDirection);
+        Quaternion targetRotation = Quaternion.Euler(0f, cameraYaw, 0f);
+
+        rb.MoveRotation(targetRotation);
     }
 
 }

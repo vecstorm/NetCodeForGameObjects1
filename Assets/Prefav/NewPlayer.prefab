@@ -307,6 +307,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8813181870610930825}
+  - component: {fileID: 1801946321400812491}
   m_Layer: 0
   m_Name: CamaraPivot
   m_TagString: Untagged
@@ -330,6 +331,23 @@ Transform:
   - {fileID: 555056607498335939}
   m_Father: {fileID: 3647514135885544567}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1801946321400812491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3770238031521285063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d45d68623b311441916473aa561e1c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraController
+  ShowTopMostFoldoutHeaderGroup: 1
+  cameraPivot: {fileID: 8813181870610930825}
+  sensitivity: 0.2
+  minPitch: -10
+  maxPitch: 70
 --- !u!1 &5035874944366792459
 GameObject:
   m_ObjectHideFlags: 0
@@ -675,7 +693,6 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
-  camera: {fileID: 8813181870610930825}
 --- !u!114 &4164537751234471969
 MonoBehaviour:
   m_ObjectHideFlags: 0

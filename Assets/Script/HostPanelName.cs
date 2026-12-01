@@ -6,6 +6,7 @@ public class HostNamePanel : MonoBehaviour
 {
     [SerializeField] private TMP_InputField NameInputHost;
 
+
     public void ValidateName()//metodo que valida el nombre del host 
     {
         string playerName = NameInputHost.text.Trim();
@@ -30,9 +31,12 @@ public class HostNamePanel : MonoBehaviour
             return;
         }
 
-        PlayerNameNetwork playerNameNetwork =playerObject.GetComponent<PlayerNameNetwork>();
+        PlayerNameNetwork playerNameNetwork = playerObject.GetComponent<PlayerNameNetwork>();
 
         playerNameNetwork.SubmitPlayerName(playerName);//envia el nombre que introduce el host al playerNameNetwork para actualizarlo
-
     }
+        
+       
+
 }
+

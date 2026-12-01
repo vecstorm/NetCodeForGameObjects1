@@ -14,6 +14,7 @@ public class CameraController : NetworkBehaviour
     private float yaw;
     private float pitch;
 
+    public float Yaw => yaw;
     public float Pitch => pitch;
 
     public override void OnNetworkSpawn()

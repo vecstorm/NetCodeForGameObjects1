@@ -41,9 +41,9 @@ public class PlayerMovement : MonoBehaviour
     public void SetInput(Vector2 input, float yaw, float pitch)
     {
         //Hacemos que las diagonales no sean mas rapidas y limitamos la magnitud de entrada a 1
-        inputVector = Vector2.ClampMagnitude(input, 1f);
-        cameraYaw = yaw;
-        cameraPitch = pitch;
+        inputVector = Vector2.ClampMagnitude(input, 1f); 
+        cameraYaw = yaw; // movimiento en dirección a la que mira la camara
+        cameraPitch = pitch; //para inclinar el arma arriba y abajo
 
     }
 

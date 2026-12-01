@@ -9,6 +9,8 @@ public class PlayerInput : NetworkBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField] private float aimDistance = 100f;
 
+    [SerializeField] CameraController cameraController;
+
 
 	private void Awake()
     {
@@ -17,6 +19,15 @@ public class PlayerInput : NetworkBehaviour
             playerController = GetComponent<PlayerController1>();
         }
     }
+
+	public override void OnNetworkSpawn()
+	{
+        if (!IsOwner){
+            enabled = false;
+            return;
+        }
+        playerCamera = Camera.main;
+	}
 
     private void Update()
     {
@@ -51,7 +62,7 @@ public class PlayerInput : NetworkBehaviour
 
 		Vector2 input = Vector2.ClampMagnitude( new Vector2(h, v), 1f);
 
-        playerController.SendMovementInput(input);
+        playerController.SendMovementInput(input, cameraController.Yaw, cameraController.Pitch);
 
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
             playerController.RequestJump();

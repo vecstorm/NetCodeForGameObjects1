@@ -15,7 +15,7 @@ public class PlayerHealth : NetworkBehaviour
         isDead.Value = true;
         Debug.Log(OwnerClientId + " ha muerto.");
 
-        // Desactivamos el movimiento del jugador.
-        // Aquí añadiremos después tu sistema de movimiento.
+        //SPAWN
+
     }
 }

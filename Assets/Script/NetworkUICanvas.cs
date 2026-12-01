@@ -22,13 +22,17 @@ public class NetworkUICanvas : MonoBehaviour
 
     [SerializeField] private TMP_InputField InputPlayerName;
 
+    [SerializeField] private GameObject panelMainMenu;
 
     private NetworkManager manager;
     private UnityTransport transport; //transporte de datos entre dispositivos
 
+    [SerializeField] public GameObject panelClientDisconnected;
+
+
     private void Start()
     {
-        // Obtenemos el NetworkManager.
+        // Obtenemos el NetworkManager
         manager = NetworkManager.Singleton;
 
         if (manager == null)
@@ -36,6 +40,8 @@ public class NetworkUICanvas : MonoBehaviour
             Debug.LogError("No se ha encontrado el NetworkManager.");
             return;
         }
+
+        manager.OnClientDisconnectCallback += OnClientDisconnected;
 
         transport = manager.GetComponent<UnityTransport>();
 
@@ -45,17 +51,45 @@ public class NetworkUICanvas : MonoBehaviour
             return;
         }
 
-        // Conectamos cada botón con su método.
+        // Conectamos cada botón con su método
         ButtonCreateServer.onClick.AddListener(CreateServer);
         ButtonJoinServer.onClick.AddListener(JoinServer);
         ButtonDisconnectServer.onClick.AddListener(DisconnectServer); 
     }
 
-    public void DisconnectServer()
+    /// <summary>
+    /// METODOS QUE CONTROLAN EL TEMA DE DESCONEXION DEL SERVIDOR
+    /// </summary>
+
+    //Metodo que se ejecuta cuando un cliente es desconectado
+    private void OnClientDisconnected(ulong clientId)
     {
-        NetworkManager.Singleton.Shutdown();
+        // Miramos que sea cliente no Host
+        if (!manager.IsHost && clientId == manager.LocalClientId)
+        {
+            Debug.Log("El cliente se ha desconectado del servidor.");
+
+            // Mostramos el panel de que se ha sido desconectado
+            panelClientDisconnected.SetActive(true);
+
+            // No mostramos el menu principal
+            panelMainMenu.SetActive(false);
+        }
     }
 
+    //Metodo para desconectar el servidor
+    public void DisconnectServer()
+    {
+        NetworkManager.Singleton.Shutdown(); //Desconectamos el servidor
+        Debug.Log("Estado del servidor desconectado");
+        
+    }
+
+    /// <summary>
+    /// METODOS QUE SE EJECUTAN UNA VEZ POR HOST O CLIENTE (UNIRSE O CREAR SERVIDOR)
+    /// </summary>
+
+    //Metodo que crea el servidor
     private void CreateServer()
     {
         PlayerPrefs.SetString("PlayerName", InputPlayerName.text.Trim()); //Guardamos en playerprefs el nombre del jugador (host)
@@ -84,35 +118,6 @@ public class NetworkUICanvas : MonoBehaviour
         }
     }
 
-    private string GetPublicIP()
-    {
-        try
-        {
-            using (WebClient client = new WebClient())
-            {
-                return client.DownloadString("https://api.ipify.org").Trim();
-            }
-        }
-        catch (Exception e)
-        {
-            Debug.LogError("Error obteniendo la IP pública: " + e.Message);
-            return "No disponible";
-        }
-    }
-
-    private string GetLocalIP() //metodo para sacar la IP local
-    {
-        foreach (IPAddress ip in Dns.GetHostEntry(Dns.GetHostName()).AddressList) //recorremos todas las direcciones IP de nuestro PC
-        {
-            if (ip.AddressFamily == AddressFamily.InterNetwork && !IPAddress.IsLoopback(ip)) //buscamos una dirección IPv4 que no sea de loopback
-            {
-                return ip.ToString();
-            }
-        }
-
-        return "127.0.0.1";
-    }
-
     private void JoinServer() //metodo para unirte al servidor
     {
         PlayerPrefs.SetString("PlayerName", InputPlayerName.text.Trim()); //guardamos el nombre del jugador (clientes)
@@ -135,6 +140,45 @@ public class NetworkUICanvas : MonoBehaviour
             Debug.LogError("No se ha podido iniciar el cliente.");
         }
     }
+
+
+    /// <summary>
+    /// METODOS PARA SACAR LAS IP
+    /// </summary>
+
+    //Metodo para sacar la IP publica
+    private string GetPublicIP()
+    {
+        try
+        {
+            using (WebClient client = new WebClient())
+            {
+                return client.DownloadString("https://api.ipify.org").Trim();
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("Error obteniendo la IP pública: " + e.Message);
+            return "No disponible";
+        }
+    }
+
+    //Metodo para sacar la ip local del pc
+    private string GetLocalIP() //metodo para sacar la IP local
+    {
+        foreach (IPAddress ip in Dns.GetHostEntry(Dns.GetHostName()).AddressList) //recorremos todas las direcciones IP de nuestro PC
+        {
+            if (ip.AddressFamily == AddressFamily.InterNetwork && !IPAddress.IsLoopback(ip)) //buscamos una dirección IPv4 que no sea de loopback
+            {
+                return ip.ToString();
+            }
+        }
+
+        return "127.0.0.1";
+    }
+
+
+
 
 
 }

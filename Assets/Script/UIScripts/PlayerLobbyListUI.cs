@@ -8,9 +8,6 @@ using UnityEngine.SceneManagement;
 
 public class PlayerLobbyListUI : MonoBehaviour
 {
-    // ============================================================
-    // BLOQUE 1 - CONFIGURACIÓN Y VARIABLES
-    // ============================================================
 
     [Header("Scroll View")]
     [SerializeField] private Transform Content; //Donde se van a spawnear los prefabs del scroll view

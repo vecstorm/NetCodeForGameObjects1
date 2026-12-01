@@ -16,6 +16,10 @@ public class PlayerMovement : MonoBehaviour
     [Header("Rotation")]
     [SerializeField] private float rotationSpeed = 360f;
 
+    [SerializeField] private Transform weaponAimPivot;
+
+    private float cameraPitch;
+
     private Vector2 inputVector;
     private Rigidbody rb;
     private bool isGrounded;
@@ -34,11 +38,12 @@ public class PlayerMovement : MonoBehaviour
 
     //REcibe llos datos de los inputs pero no lee el teclado
     //Nos indica la dirección de movimiento
-    public void SetInput(Vector2 input, float yaw)
+    public void SetInput(Vector2 input, float yaw, float pitch)
     {
         //Hacemos que las diagonales no sean mas rapidas y limitamos la magnitud de entrada a 1
         inputVector = Vector2.ClampMagnitude(input, 1f);
         cameraYaw = yaw;
+        cameraPitch = pitch;
 
     }
 
@@ -106,6 +111,8 @@ public class PlayerMovement : MonoBehaviour
         Quaternion newRotation = Quaternion.RotateTowards(rb.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
 
         rb.MoveRotation(targetRotation);
+
+        weaponAimPivot.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
     }
 
 }

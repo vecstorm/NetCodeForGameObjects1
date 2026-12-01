@@ -1,36 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &574832419391942067
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1346288293832203170}
-  m_Layer: 0
-  m_Name: SpawnPoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1346288293832203170
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 574832419391942067}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.6161, y: -0.0011, z: 1.3205}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3647514135885544567}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1270456351580188424
 GameObject:
   m_ObjectHideFlags: 0
@@ -308,6 +277,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8813181870610930825}
   - component: {fileID: 1801946321400812491}
+  - component: {fileID: 374503332179970139}
   m_Layer: 0
   m_Name: CamaraPivot
   m_TagString: Untagged
@@ -323,7 +293,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3770238031521285063}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 2.83, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -346,8 +316,86 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   cameraPivot: {fileID: 8813181870610930825}
   sensitivity: 0.2
-  minPitch: -10
+  minPitch: -50
   maxPitch: 70
+--- !u!114 &374503332179970139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3770238031521285063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkTransform
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkTransformExpanded: 0
+  AutoOwnerAuthorityTickOffset: 1
+  PositionInterpolationType: 0
+  RotationInterpolationType: 0
+  ScaleInterpolationType: 0
+  PositionLerpSmoothing: 1
+  PositionMaxInterpolationTime: 0.1
+  RotationLerpSmoothing: 1
+  RotationMaxInterpolationTime: 0.1
+  ScaleLerpSmoothing: 1
+  ScaleMaxInterpolationTime: 0.1
+  AuthorityMode: 0
+  TickSyncChildren: 0
+  UseUnreliableDeltas: 0
+  SyncPositionX: 1
+  SyncPositionY: 1
+  SyncPositionZ: 1
+  SyncRotAngleX: 1
+  SyncRotAngleY: 1
+  SyncRotAngleZ: 1
+  SyncScaleX: 1
+  SyncScaleY: 1
+  SyncScaleZ: 1
+  PositionThreshold: 0.001
+  RotAngleThreshold: 0.01
+  ScaleThreshold: 0.01
+  UseQuaternionSynchronization: 0
+  UseQuaternionCompression: 0
+  UseHalfFloatPrecision: 0
+  InLocalSpace: 0
+  SwitchTransformSpaceWhenParented: 0
+  Interpolate: 1
+  SlerpPosition: 0
+--- !u!1 &4929883064382735455
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1282139605190343856}
+  m_Layer: 0
+  m_Name: AimPivotMinigun
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1282139605190343856
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4929883064382735455}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.062}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5432909137100476237}
+  m_Father: {fileID: 3647514135885544567}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5035874944366792459
 GameObject:
   m_ObjectHideFlags: 0
@@ -392,9 +440,8 @@ Transform:
   - {fileID: 9112156498090302170}
   - {fileID: 1695490114226393566}
   - {fileID: 7975636323346320750}
-  - {fileID: 5432909137100476237}
-  - {fileID: 1346288293832203170}
   - {fileID: 8813181870610930825}
+  - {fileID: 1282139605190343856}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &2575506566635956088
@@ -693,6 +740,8 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
+  rotationSpeed: 360
+  weaponAimPivot: {fileID: 1282139605190343856}
 --- !u!114 &4164537751234471969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -712,7 +761,7 @@ MonoBehaviour:
   audioSource: {fileID: 4536261925985699810}
   playerRenderer: {fileID: 7190860703376971391}
   bullet: {fileID: 7877949268818018070, guid: 528dc975b2efab743b128186fb7b4571, type: 3}
-  spawnPoint: {fileID: 574832419391942067}
+  spawnPoint: {fileID: 3629044139519675752}
   text: {fileID: 6268080230430547471}
   pushForce: 0
 --- !u!114 &-4270805543920203497
@@ -730,6 +779,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   playerController: {fileID: 4164537751234471969}
   cameraPivot: {fileID: 8813181870610930825}
+  cameraController: {fileID: 1801946321400812491}
 --- !u!114 &8260805260637375686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -906,7 +956,7 @@ Transform:
   m_GameObject: {fileID: 7479849001827107065}
   serializedVersion: 2
   m_LocalRotation: {x: 0.13485095, y: -0, z: -0, w: 0.9908659}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: 0, y: 0, z: -7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1027,20 +1077,8 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 3647514135885544567}
+    m_TransformParent: {fileID: 1282139605190343856}
     m_Modifications:
-    - target: {fileID: 3773036010196365302, guid: 80fc01b7b1a827a43afc5b56a424458c, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3773036010196365302, guid: 80fc01b7b1a827a43afc5b56a424458c, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3773036010196365302, guid: 80fc01b7b1a827a43afc5b56a424458c, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 3773036010196365302, guid: 80fc01b7b1a827a43afc5b56a424458c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.61679983
@@ -1051,7 +1089,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3773036010196365302, guid: 80fc01b7b1a827a43afc5b56a424458c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.308
+      value: 1.126
       objectReference: {fileID: 0}
     - target: {fileID: 3773036010196365302, guid: 80fc01b7b1a827a43afc5b56a424458c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1090,6 +1128,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 80fc01b7b1a827a43afc5b56a424458c, type: 3}
+--- !u!1 &3629044139519675752 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5577112458194283987, guid: 80fc01b7b1a827a43afc5b56a424458c, type: 3}
+  m_PrefabInstance: {fileID: 9167383055874908347}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5432909137100476237 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3773036010196365302, guid: 80fc01b7b1a827a43afc5b56a424458c, type: 3}

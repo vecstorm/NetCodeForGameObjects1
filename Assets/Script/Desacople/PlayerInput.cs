@@ -8,6 +8,8 @@ public class PlayerInput : NetworkBehaviour
     [SerializeField] private PlayerController1 playerController;
     [SerializeField] private Transform cameraPivot;
 
+    [SerializeField] private CameraController cameraController;
+
 
 	private void Awake()
     {
@@ -51,8 +53,9 @@ public class PlayerInput : NetworkBehaviour
 		Vector2 input = Vector2.ClampMagnitude( new Vector2(h, v), 1f);
 
         float cameraYaw = cameraPivot.eulerAngles.y;
+        float cameraPitch = cameraController.Pitch;
 
-        playerController.SendMovementInput(input, cameraYaw);
+        playerController.SendMovementInput(input, cameraYaw, cameraPitch);
 
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
             playerController.RequestJump();

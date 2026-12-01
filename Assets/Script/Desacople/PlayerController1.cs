@@ -127,7 +127,7 @@ public class PlayerController1 : NetworkBehaviour
     [ServerRpc]
 	private void RequestShootServerRpc()
 	{
-
+            
             GameObject newBullet = Instantiate(bullet, spawnPoint.transform.position, spawnPoint.transform.rotation);
             newBullet.GetComponent<NetworkObject>().Spawn();
 
@@ -145,10 +145,10 @@ public class PlayerController1 : NetworkBehaviour
 	/// </summary>
 	/// <param name="input"></param>
 	[ServerRpc]
-    private void SubmitInputServerRpc(Vector2 input, float cameraYAw)
+    private void SubmitInputServerRpc(Vector2 input, float cameraYAw, float cameraPitch)
     {
         // El servidor recibe la dirección pedida por el cliente
-        movement.SetInput(input, cameraYAw);
+        movement.SetInput(input, cameraYAw, cameraPitch);
     }
 
     [ServerRpc]
@@ -284,9 +284,9 @@ public class PlayerController1 : NetworkBehaviour
 
 
 
-	public void SendMovementInput(Vector2 input, float cameraYaw)
+	public void SendMovementInput(Vector2 input, float cameraYaw, float cameraPitch)
     {
-        SubmitInputServerRpc(input, cameraYaw);
+        SubmitInputServerRpc(input, cameraYaw, cameraPitch);
     }
 
     public void RequestJump()

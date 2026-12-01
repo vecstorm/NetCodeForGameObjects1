@@ -6,6 +6,8 @@ using Unity.Netcode;
 public class PlayerInput : NetworkBehaviour
 {
     [SerializeField] private PlayerController1 playerController;
+    [SerializeField] private Camera playerCamera;
+    [SerializeField] private float aimDistance = 100f;
 
 
 	private void Awake()
@@ -61,6 +63,28 @@ public class PlayerInput : NetworkBehaviour
             playerController.RequestShoot();*/
 
         if (Keyboard.current.fKey.IsPressed())
-            playerController.RequestShoot();
+            Shoot();
+    }
+
+    private void Shoot()
+    {
+        Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+
+        RaycastHit[] hits = Physics.RaycastAll(ray, aimDistance);
+
+        Vector3 aimPoint = ray.GetPoint(aimDistance);
+        float closestDistance = aimDistance;
+
+        foreach (RaycastHit hit in hits)
+        {
+            if (hit.transform == transform || hit.transform.IsChildOf(transform)) continue;
+            if(hit.distance < closestDistance)
+            {
+                closestDistance = hit.distance;
+                aimPoint = hit.point;
+            }
+        }
+
+        playerController.RequestShoot(aimPoint);
     }
 }

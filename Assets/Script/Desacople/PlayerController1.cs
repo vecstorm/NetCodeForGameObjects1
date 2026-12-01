@@ -125,11 +125,16 @@ public class PlayerController1 : NetworkBehaviour
 
 
     [ServerRpc]
-	private void RequestShootServerRpc()
+	private void RequestShootServerRpc(Vector3 aimPoint)
 	{
+        Vector3 shootDirection = (aimPoint - spawnPoint.transform.position).normalized;
 
-            GameObject newBullet = Instantiate(bullet, spawnPoint.transform.position, spawnPoint.transform.rotation);
-            newBullet.GetComponent<NetworkObject>().Spawn();
+        Quaternion shootRotation = Quaternion.LookRotation(shootDirection);
+
+
+        GameObject newBullet = Instantiate(bullet, spawnPoint.transform.position, shootRotation);
+        
+        newBullet.GetComponent<NetworkObject>().Spawn();
 
 	}
 
@@ -299,9 +304,9 @@ public class PlayerController1 : NetworkBehaviour
         RequestColorChangeServerRpc();
     }
 
-    public void RequestShoot()
+    public void RequestShoot(Vector3 aimPoint)
     {
-        RequestShootServerRpc();
+        RequestShootServerRpc(aimPoint);
     }
 
 }

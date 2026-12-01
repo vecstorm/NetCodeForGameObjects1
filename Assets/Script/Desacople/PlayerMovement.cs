@@ -13,6 +13,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float groundDistance = 0.3f;
     [SerializeField] private LayerMask groundLayer;
 
+    [Header("Rotation")]
+    [SerializeField] private float rotationSpeed = 360f;
+
     private Vector2 inputVector;
     private Rigidbody rb;
     private bool isGrounded;
@@ -77,7 +80,8 @@ public class PlayerMovement : MonoBehaviour
         if (movementLocked) return;
 
         isGrounded = Physics.Raycast(groundCheck.position, Vector3.down, groundDistance, groundLayer);
-        //1.  creamos una rotación utilizando el ángulo horizontal de la cámara
+
+        //1.  creamos una rotación utilizando el ángulo horizontal de la cámara (movimiento relativo a la camara
         Quaternion cameraRotation = Quaternion.Euler(0f, cameraYaw, 0f);
 
         // 2. Obtenemos las direcciones relativas a la cámara
@@ -94,7 +98,12 @@ public class PlayerMovement : MonoBehaviour
 
         rb.linearVelocity = new Vector3( targetVelocity.x, rb.linearVelocity.y, targetVelocity.z);
 
+        // hacia donde apunta la camara
         Quaternion targetRotation = Quaternion.Euler(0f, cameraYaw, 0f);
+
+        // El RotateTowards Calcula una rotacion intermedia entre la actual y la deseada
+        // multiplicamos la rotationSpeed por el fixedDeltaTime para un girar a velocidad constante
+        Quaternion newRotation = Quaternion.RotateTowards(rb.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
 
         rb.MoveRotation(targetRotation);
     }

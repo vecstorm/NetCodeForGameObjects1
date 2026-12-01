@@ -125,11 +125,16 @@ public class PlayerController1 : NetworkBehaviour
 
 
     [ServerRpc]
-	private void RequestShootServerRpc()
+	private void RequestShootServerRpc(Vector3 aimPoint)
 	{
-            
-            GameObject newBullet = Instantiate(bullet, spawnPoint.transform.position, spawnPoint.transform.rotation);
-            newBullet.GetComponent<NetworkObject>().Spawn();
+        Vector3 shootDirection = (aimPoint - spawnPoint.transform.position).normalized;
+
+        Quaternion shootRotation = Quaternion.LookRotation(shootDirection);
+
+
+        GameObject newBullet = Instantiate(bullet, spawnPoint.transform.position, shootRotation);
+        
+        newBullet.GetComponent<NetworkObject>().Spawn();
 
 	}
 
@@ -145,10 +150,10 @@ public class PlayerController1 : NetworkBehaviour
 	/// </summary>
 	/// <param name="input"></param>
 	[ServerRpc]
-    private void SubmitInputServerRpc(Vector2 input, float cameraYAw, float cameraPitch)
+    private void SubmitInputServerRpc(Vector2 input)
     {
         // El servidor recibe la dirección pedida por el cliente
-        movement.SetInput(input, cameraYAw, cameraPitch);
+        movement.SetInput(input);
     }
 
     [ServerRpc]
@@ -284,9 +289,9 @@ public class PlayerController1 : NetworkBehaviour
 
 
 
-	public void SendMovementInput(Vector2 input, float cameraYaw, float cameraPitch)
+	public void SendMovementInput(Vector2 input)
     {
-        SubmitInputServerRpc(input, cameraYaw, cameraPitch);
+        SubmitInputServerRpc(input);
     }
 
     public void RequestJump()
@@ -299,9 +304,9 @@ public class PlayerController1 : NetworkBehaviour
         RequestColorChangeServerRpc();
     }
 
-    public void RequestShoot()
+    public void RequestShoot(Vector3 aimPoint)
     {
-        RequestShootServerRpc();
+        RequestShootServerRpc(aimPoint);
     }
 
 }

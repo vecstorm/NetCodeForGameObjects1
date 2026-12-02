@@ -110,7 +110,7 @@ public class PlayerMovement : MonoBehaviour
         // multiplicamos la rotationSpeed por el fixedDeltaTime para un girar a velocidad constante
         Quaternion newRotation = Quaternion.RotateTowards(rb.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
 
-        rb.MoveRotation(targetRotation);
+        rb.MoveRotation(newRotation);
 
         weaponAimPivot.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
     }

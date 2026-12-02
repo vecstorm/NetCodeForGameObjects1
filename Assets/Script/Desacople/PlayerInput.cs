@@ -81,9 +81,10 @@ public class PlayerInput : NetworkBehaviour
     {
         Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
+        Vector3 aimPoint = ray.GetPoint(aimDistance);
+
         RaycastHit[] hits = Physics.RaycastAll(ray, aimDistance);
 
-        Vector3 aimPoint = ray.GetPoint(aimDistance);
         float closestDistance = aimDistance;
 
         foreach (RaycastHit hit in hits)

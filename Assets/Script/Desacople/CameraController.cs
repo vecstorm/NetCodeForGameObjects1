@@ -25,8 +25,6 @@ public class CameraController : NetworkBehaviour
         yaw = cameraPivot.eulerAngles.y;
         pitch = cameraPivot.eulerAngles.x;
 
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
     }
 
     private void Update()

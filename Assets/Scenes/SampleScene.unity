@@ -153,7 +153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 90}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &211857927
@@ -1642,7 +1642,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 150fcd28065bcf648bfa67063e12457d, type: 2}
+  - {fileID: 2100000, guid: a6baca54ab2df6d45a54376d59832d53, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1683,7 +1683,7 @@ Transform:
   m_GameObject: {fileID: 1821314179}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.84305, y: 0.976, z: -5.46055}
+  m_LocalPosition: {x: -1.84305, y: 0.976, z: -5.52}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1839,10 +1839,18 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 1425958866
       objectReference: {fileID: 0}
+    - target: {fileID: 6972887011827171194, guid: 44ee10efeabf6ad4db5060408dc23105, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a6baca54ab2df6d45a54376d59832d53, type: 2}
     - target: {fileID: 7459451700105587288, guid: 44ee10efeabf6ad4db5060408dc23105, type: 3}
       propertyPath: m_Name
       value: SpinningRectangle
       objectReference: {fileID: 0}
+    - target: {fileID: 8630537744266032217, guid: 44ee10efeabf6ad4db5060408dc23105, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 20a6ae84cb100ca4f95af8a2b824149b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1908,6 +1916,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9063245069587575609, guid: 3de456100ae13734cbaed4ddbf4aa312, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 16989f27486c8ec4bba25784df129c8b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

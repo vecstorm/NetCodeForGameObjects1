@@ -11,6 +11,8 @@ public class PlayerInput : NetworkBehaviour
 
     [SerializeField] CameraController cameraController;
 
+    [SerializeField] float pointToRayY = 0.5f;
+
 
 	private void Awake()
     {
@@ -79,7 +81,7 @@ public class PlayerInput : NetworkBehaviour
 
     private void Shoot()
     {
-        Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+        Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, pointToRayY, 0f));
 
         Vector3 aimPoint = ray.GetPoint(aimDistance);
 

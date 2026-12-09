@@ -7,7 +7,7 @@ using System.Collections;
 
 public class PlayerController1 : NetworkBehaviour
 {
-    //new
+    
     [SerializeField] private PlayerMovement movement;
     [SerializeField] private PlayerVisuals visuals;
 

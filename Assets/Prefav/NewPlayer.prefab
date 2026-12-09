@@ -727,7 +727,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5035874944366792459}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 2
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -855,8 +855,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5d59883416d6fd4aa8beda3f1a7604c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 5
-  jumpForce: 3
+  speed: 6
+  jumpForce: 12
   groundCheck: {fileID: 1695490114226393566}
   groundDistance: 0.3
   groundLayer:
@@ -885,7 +885,7 @@ MonoBehaviour:
   bullet: {fileID: 7877949268818018070, guid: 528dc975b2efab743b128186fb7b4571, type: 3}
   spawnPoint: {fileID: 3629044139519675752}
   text: {fileID: 6268080230430547471}
-  pushForce: 0
+  pushForce: 5
 --- !u!114 &-4270805543920203497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -903,6 +903,7 @@ MonoBehaviour:
   playerCamera: {fileID: 0}
   aimDistance: 100
   cameraController: {fileID: 8228346081439883691}
+  pointToRayY: 0.6
 --- !u!114 &8260805260637375686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1078,13 +1079,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7479849001827107065}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.11138215, y: 0, z: 0, w: 0.99377763}
-  m_LocalPosition: {x: 1, y: 9.49, z: -3.8}
+  m_LocalRotation: {x: 0.13052616, y: 0, z: 0, w: 0.9914449}
+  m_LocalPosition: {x: 0.5, y: 3, z: -7.62}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3590936020743842323}
-  m_LocalEulerAnglesHint: {x: 12.79, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 15, y: 0, z: 0}
 --- !u!114 &4140969991723286875
 MonoBehaviour:
   m_ObjectHideFlags: 0

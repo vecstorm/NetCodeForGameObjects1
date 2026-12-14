@@ -121,32 +121,38 @@ public class PlayerMovement : MonoBehaviour
         weaponAimPivot.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
     }
 
+
+    //POWER UP VELOCITY
     public void ApplySpeedBoost(float multiplier, float duration)
     {
-        if (!simulationEnabled) return;
 
-        // Si ya tenemos un boost activo, lo reiniciamos
+        if (!simulationEnabled)
+        {
+            return;
+        }
+
         if (speedBoostCoroutine != null)
         {
             StopCoroutine(speedBoostCoroutine);
         }
 
-        speedBoostCoroutine = StartCoroutine(SpeedBoostCoroutine(multiplier, duration));
+        speedBoostCoroutine = StartCoroutine(
+            SpeedBoostCoroutine(multiplier, duration)
+        );
     }
 
     private IEnumerator SpeedBoostCoroutine(float multiplier, float duration)
     {
         speed = originalSpeed * multiplier;
 
-        Debug.Log("¡POWER UP DE VELOCIDAD ACTIVADO!");
 
         yield return new WaitForSeconds(duration);
 
         speed = originalSpeed;
 
-        speedBoostCoroutine = null;
 
-        Debug.Log("Power Up terminado");
+        speedBoostCoroutine = null;
     }
+
 
 }

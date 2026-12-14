@@ -310,10 +310,20 @@ public class PlayerController1 : NetworkBehaviour
     }
 
 
+    //POWER UP SPEED
     public void ApplySpeedPowerUp(float multiplier, float duration)
     {
+
         if (!IsServer)
+        {
             return;
+        }
+
+        if (movement == null)
+        {
+            return;
+        }
+
 
         movement.ApplySpeedBoost(multiplier, duration);
     }

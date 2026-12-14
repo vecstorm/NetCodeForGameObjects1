@@ -1,36 +1,44 @@
+
 using UnityEngine;
 using Unity.Netcode;
 
 public class SpeedPowerUp : NetworkBehaviour
 {
-
-    //[SerializeField] public GameObject PowerUpSpeedObject;
-
-    public float speedMultiplier;
-    public float duration;
+    [SerializeField] private float speedMultiplier = 1.5f;
+    [SerializeField] private float duration = 5f;
 
     private bool collected = false;
-
 
     private void OnTriggerEnter(Collider other)
     {
 
-        if (!IsServer || collected)
+        if (!IsServer)
+        {
             return;
+        }
 
-        PlayerController1 player = other.GetComponentInChildren<PlayerController1>();
-
-        if (player != null)
+        if (collected)
+        {
+            Debug.Log("PowerUp de velocidad recogido");
             return;
+        }
+
+
+        PlayerController1 player = other.GetComponentInParent<PlayerController1>();
+
+        if (player == null)
+        {
+            return;
+        }
+
 
         collected = true;
 
+
         player.ApplySpeedPowerUp(speedMultiplier, duration);
 
-        NetworkObject.Despawn(true);
 
+        NetworkObject.Despawn(false);
+        gameObject.SetActive(false);
     }
-
-    
-
 }

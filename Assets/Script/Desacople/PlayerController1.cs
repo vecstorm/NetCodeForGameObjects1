@@ -304,4 +304,14 @@ public class PlayerController1 : NetworkBehaviour
         RequestShootServerRpc();
     }
 
+
+    public void ApplySpeedPowerUp(float multiplier, float duration)
+    {
+        if (!IsServer)
+            return;
+
+        movement.ApplySpeedBoost(multiplier, duration);
+    }
+
+
 }

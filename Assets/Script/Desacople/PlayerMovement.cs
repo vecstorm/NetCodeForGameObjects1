@@ -1,9 +1,13 @@
+using System.Collections;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement")]
     [SerializeField] private float speed = 5f;
+
+    private float originalSpeed;
+    private Coroutine speedBoostCoroutine;
 
     [Header("Jump")]
     [SerializeField] private float jumpForce = 3f;
@@ -30,6 +34,8 @@ public class PlayerMovement : MonoBehaviour
     {
         //obtenemos la referncia del RB del GameObject
         rb = GetComponent<Rigidbody>();
+
+        originalSpeed = speed; //Seteamos la variable a la velocidad actual
     }
 
     //REcibe llos datos de los inputs pero no lee el teclado
@@ -106,6 +112,34 @@ public class PlayerMovement : MonoBehaviour
         Quaternion newRotation = Quaternion.RotateTowards(rb.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
 
         rb.MoveRotation(targetRotation);
+    }
+
+    public void ApplySpeedBoost(float multiplier, float duration)
+    {
+        if (!simulationEnabled) return;
+
+        // Si ya tenemos un boost activo, lo reiniciamos
+        if (speedBoostCoroutine != null)
+        {
+            StopCoroutine(speedBoostCoroutine);
+        }
+
+        speedBoostCoroutine = StartCoroutine(SpeedBoostCoroutine(multiplier, duration));
+    }
+
+    private IEnumerator SpeedBoostCoroutine(float multiplier, float duration)
+    {
+        speed = originalSpeed * multiplier;
+
+        Debug.Log("¡POWER UP DE VELOCIDAD ACTIVADO!");
+
+        yield return new WaitForSeconds(duration);
+
+        speed = originalSpeed;
+
+        speedBoostCoroutine = null;
+
+        Debug.Log("Power Up terminado");
     }
 
 }

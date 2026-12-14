@@ -10,6 +10,7 @@ public class PlayerController1 : NetworkBehaviour
     
     [SerializeField] private PlayerMovement movement;
     [SerializeField] private PlayerVisuals visuals;
+    [SerializeField] private PlayerInput playerInputs;
 
 
 
@@ -230,8 +231,11 @@ public class PlayerController1 : NetworkBehaviour
 		else if (currentHeldObject != null)
 		{
 			Debug.Log("[INTERACT] Intentando LANZAR objeto...");
-			// Calculamos la fuerza hacia adelante del jugador
-			Vector3 throwForceDir = transform.forward * 10f + Vector3.up * 2f; // Impulso hacia adelante y un poco hacia arriba
+            // Calculamos la fuerza hacia adelante del jugador
+            // !! AQUI !!
+            Vector3 throwForceDir = playerInputs.DirectionRelesaseObject() * 10f + Vector3.up * 2f;
+            //Vector3 throwForceDir = transform.forward * 10f + Vector3.up * 2f; // Impulso hacia adelante y un poco hacia arriba
+
 			RequestReleaseServerRpc(currentHeldObject.GetComponent<NetworkObject>(), throwForceDir);
 
 			currentHeldObject = null;

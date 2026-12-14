@@ -81,24 +81,50 @@ public class PlayerInput : NetworkBehaviour
 
     private void Shoot()
     {
+        playerController.RequestShoot(DirectionShoot());
+    }
+
+    public Vector3 DirectionShoot()
+    {
+        //Creamos un rayo desde el punto de mira hasta la camara
+        Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, pointToRayY, 0f));
+
+        // Establecemos un punto inicial a la distancia maxima
+        Vector3 aimPoint = ray.GetPoint(aimDistance);
+
+        // Detectamos los puntos que detecta el rayo
+        RaycastHit[] hits = Physics.RaycastAll(ray, aimDistance);
+
+        // inicialmente cogemos la distancia mas cercana
+        float closestDistance = aimDistance;
+
+        // Recorremos todos los objetos recogidos
+        foreach (RaycastHit hit in hits)
+        {
+            // Ignoramos al jugador y a sus hijos
+            if (hit.transform == transform || hit.transform.IsChildOf(transform)) continue;
+
+            // comprobamos si el objeto está más cerca
+            if (hit.distance < closestDistance)
+            {
+                // Actualizamos la distancia mas cercana
+                closestDistance = hit.distance;
+                //guardamos el punto exacto de lanzamiento
+                aimPoint = hit.point;
+            }
+        }
+        // delvolvemos el punto al que queremos disparar
+        return aimPoint;
+    }
+    public Vector3 DirectionRelesaseObject()
+    {
         Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, pointToRayY, 0f));
 
         Vector3 aimPoint = ray.GetPoint(aimDistance);
 
-        RaycastHit[] hits = Physics.RaycastAll(ray, aimDistance);
+        return aimPoint;
 
-        float closestDistance = aimDistance;
 
-        foreach (RaycastHit hit in hits)
-        {
-            if (hit.transform == transform || hit.transform.IsChildOf(transform)) continue;
-            if(hit.distance < closestDistance)
-            {
-                closestDistance = hit.distance;
-                aimPoint = hit.point;
-            }
-        }
-
-        playerController.RequestShoot(aimPoint);
     }
+
 }

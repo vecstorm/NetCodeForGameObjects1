@@ -899,6 +899,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   movement: {fileID: -3979576838214846226}
   visuals: {fileID: 8260805260637375686}
+  playerInputs: {fileID: -4270805543920203497}
   speed: 5
   audioSource: {fileID: 4536261925985699810}
   playerRenderer: {fileID: 7190860703376971391}
@@ -924,7 +925,6 @@ MonoBehaviour:
   aimDistance: 100
   cameraController: {fileID: 8228346081439883691}
   pointToRayY: 0.6
-  cameraPivot: {fileID: 8813181870610930825}
 --- !u!114 &-2300594335278598971
 MonoBehaviour:
   m_ObjectHideFlags: 0

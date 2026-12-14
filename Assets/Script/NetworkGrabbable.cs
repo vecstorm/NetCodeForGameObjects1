@@ -116,7 +116,7 @@ public class NetworkGrabbable : NetworkBehaviour
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
 
-        rb.AddForce(throwForce, ForceMode.Impulse);
+        rb.AddForce(throwForce, ForceMode.Force);
 
         currentPlayerTransform = null;
         playerColliders = null;

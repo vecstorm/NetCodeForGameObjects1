@@ -893,7 +893,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5035874944366792459}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b3a0700670323a46aa8c677243e64a0, type: 3}
+  m_Script: {fileID: 11500000, guid: 13ee44181d70cba449d6a2d717e9547c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController1
   ShowTopMostFoldoutHeaderGroup: 1
@@ -906,7 +906,7 @@ MonoBehaviour:
   bullet: {fileID: 7877949268818018070, guid: 528dc975b2efab743b128186fb7b4571, type: 3}
   spawnPoint: {fileID: 3629044139519675752}
   text: {fileID: 6268080230430547471}
-  pushForce: 5
+  pushForce: 0
 --- !u!114 &-4270805543920203497
 MonoBehaviour:
   m_ObjectHideFlags: 0

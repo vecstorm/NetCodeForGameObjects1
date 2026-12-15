@@ -16,7 +16,7 @@ public class CameraController : NetworkBehaviour
 
     public float Yaw => yaw;
     public float Pitch => pitch;
-
+ 
     public override void OnNetworkSpawn()
     {
         if (!IsOwner)

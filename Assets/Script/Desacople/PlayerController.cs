@@ -5,7 +5,7 @@ using Unity.Collections;
 using Unity.Netcode.Components;
 using System.Collections;
 
-public class PlayerController1 : NetworkBehaviour
+public class PlayerController : NetworkBehaviour
 {
     
     [SerializeField] private PlayerMovement movement;
@@ -96,6 +96,26 @@ public class PlayerController1 : NetworkBehaviour
 
             // Nombre por defecto: Jugador + ID cliente
             playerName.Value = new FixedString32Bytes("Jugador " + OwnerClientId);
+
+            SpawnManager spawnManager = FindFirstObjectByType<SpawnManager>();
+
+            if (spawnManager != null)
+            {
+                Vector3 spawnPosition = spawnManager.GetSpawnPosition();
+
+                transform.position = spawnPosition;
+
+                if (rb != null)
+                {
+                    rb.position = spawnPosition;
+                    rb.linearVelocity = Vector3.zero;
+                    rb.angularVelocity = Vector3.zero;
+                }
+            }
+            else
+            {
+                Debug.LogError("No se ha encontrado SpawnManager en la escena.");
+            }
         }
 
         // Aplicar el color actual al aparecer en red

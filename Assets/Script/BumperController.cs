@@ -12,7 +12,7 @@ public class BumperController : NetworkBehaviour
 	{
 		if (!IsServer) return;
 
-		PlayerController1 player = other.GetComponentInParent<PlayerController1>();
+		PlayerController player = other.GetComponentInParent<PlayerController>();
 
 		if (player == null) return;
 

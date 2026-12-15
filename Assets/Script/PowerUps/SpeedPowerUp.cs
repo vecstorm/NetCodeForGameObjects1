@@ -18,7 +18,7 @@ public class SpeedPowerUp : NetworkBehaviour
         if (!IsServer || collected)
             return;
 
-        PlayerController1 player = other.GetComponentInChildren<PlayerController1>();
+        PlayerController player = other.GetComponentInChildren<PlayerController>();
 
         if (player != null)
             return;

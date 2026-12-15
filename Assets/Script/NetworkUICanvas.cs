@@ -34,7 +34,7 @@ public class NetworkUICanvas : MonoBehaviour
 
     [SerializeField] public GameObject panelClientDisconnected;
 
-
+    private bool failed = false;
     private void Start()
     {
         // Obtenemos el NetworkManager
@@ -149,26 +149,34 @@ public class NetworkUICanvas : MonoBehaviour
                 IpPlaceHolderClient.text = ("No has introducido el ip");
             }
 
-            if (!IPAddress.TryParse(ip, out IPAddress address) || address.AddressFamily != AddressFamily.InterNetwork)
-            {
-                IpPlaceHolderClient.text = "La IP introducida no es válida";
-                InputServerIP.text = "";
-            }
+            failed = true;
         }
-        else
+
+        if (!IPAddress.TryParse(ip, out IPAddress address) || address.AddressFamily != AddressFamily.InterNetwork)
         {
-            panelRegisterClient.SetActive(false);
-            panelLobbyClient.SetActive(true);
-            panelMainMenu.SetActive(false);
+            IpPlaceHolderClient.text = "La IP introducida no es válida";
+            InputServerIP.text = "";
 
-            transport.SetConnectionData(ip, port); //configuramos el transport para que se conecte a la ip que ha puesto el jugador
+            failed = true;
+        }
 
-            bool connected = manager.StartClient(); //se inicia el cliente
+        if (failed)
+        {
+            failed = false;
+            return;
+        }
 
-            if (!connected)
-            {
-                Debug.LogError("No se ha podido iniciar el cliente.");
-            }
+        panelRegisterClient.SetActive(false);
+        panelLobbyClient.SetActive(true);
+        panelMainMenu.SetActive(false);
+
+        transport.SetConnectionData(ip, port); //configuramos el transport para que se conecte a la ip que ha puesto el jugador
+
+        bool connected = manager.StartClient(); //se inicia el cliente
+
+        if (!connected)
+        {
+            Debug.LogError("No se ha podido iniciar el cliente.");
         }
     }
 

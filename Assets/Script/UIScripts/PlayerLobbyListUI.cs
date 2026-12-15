@@ -6,6 +6,7 @@ using Unity.Netcode;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
+
 public class PlayerLobbyListUI : MonoBehaviour
 {
 
@@ -34,6 +35,55 @@ public class PlayerLobbyListUI : MonoBehaviour
     private void OnEnable()
     {
         initializationCoroutine = StartCoroutine(InitializeLobby());
+        
+        if (NetworkManager.Singleton != null &&
+       NetworkManager.Singleton.SceneManager != null)
+        {
+            NetworkManager.Singleton.SceneManager.OnLoadEventCompleted += OnSceneLoadCompleted;
+        }
+    }
+
+
+    private void OnSceneLoadCompleted(
+    string sceneName,
+    LoadSceneMode loadSceneMode,
+    System.Collections.Generic.List<ulong> clientsCompleted,
+    System.Collections.Generic.List<ulong> clientsTimedOut)
+    {
+        if (!NetworkManager.Singleton.IsServer)
+            return;
+
+        if (sceneName != "Mapa1")
+            return;
+
+        SpawnManager spawnManager = FindFirstObjectByType<SpawnManager>();
+
+        if (spawnManager == null)
+        {
+            Debug.LogError("No se encontró SpawnManager en Mapa1.");
+            return;
+        }
+
+        foreach (var player in NetworkManager.Singleton.SpawnManager.SpawnedObjectsList)
+        {
+            if (!player.CompareTag("Player"))
+                continue;
+
+            Vector3 spawnPosition = spawnManager.GetSpawnPosition();
+
+            Rigidbody rb = player.GetComponent<Rigidbody>();
+
+            if (rb != null)
+            {
+                rb.position = spawnPosition;
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+            }
+            else
+            {
+                player.transform.position = spawnPosition;
+            }
+        }
     }
 
     private IEnumerator InitializeLobby()
@@ -82,6 +132,12 @@ public class PlayerLobbyListUI : MonoBehaviour
         foreach (var player in readyPlayers.Values)
         {
             player.IsReady.OnValueChanged -= OnReadyChanged;
+        }
+
+        if (NetworkManager.Singleton != null &&
+            NetworkManager.Singleton.SceneManager != null)
+        {
+            NetworkManager.Singleton.SceneManager.OnLoadEventCompleted -= OnSceneLoadCompleted;
         }
 
         readyPlayers.Clear();

@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using Unity.Collections;
 using Unity.Netcode.Components;
 using System.Collections;
+using Unity.Cinemachine;
 
 public class PlayerController : NetworkBehaviour
 {
@@ -82,7 +83,14 @@ public class PlayerController : NetworkBehaviour
         //activamos el movimiento en el servidor
         movement.SetSimulationEnabled(IsServer);
 
+        if (!IsOwner)
+        {
+            CinemachineCamera camera =
+                GetComponentInChildren<CinemachineCamera>(true);
 
+            if (camera != null)
+                camera.gameObject.SetActive(false);
+        }
 
         // Suscripción a los eventos de cambio de las NetworkVariables
         playerColor.OnValueChanged += OnPlayerColorChanged;

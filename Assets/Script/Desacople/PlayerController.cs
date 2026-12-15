@@ -334,12 +334,34 @@ public class PlayerController : NetworkBehaviour
     }
 
 
+    //POWER UP SPEED
     public void ApplySpeedPowerUp(float multiplier, float duration)
+    {
+
+        if (!IsServer)
+        {
+            return;
+        }
+
+        if (movement == null)
+        {
+            return;
+        }
+
+
+        movement.ApplySpeedBoost(multiplier, duration); //Metodo para aplicar el power up de velocidad
+        //Hacemos este cambio en el script de PlayerMovement porque es donde esta el movimiento, esto es solo un controlador del player
+    }
+
+    public void ApplyJumpPowerUp(float multiplier, float duration)
     {
         if (!IsServer)
             return;
 
-        movement.ApplySpeedBoost(multiplier, duration);
+        if (movement == null)
+            return;
+
+        movement.ApplyJumpBoost(multiplier, duration);
     }
 
 

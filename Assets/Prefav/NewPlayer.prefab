@@ -875,8 +875,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5d59883416d6fd4aa8beda3f1a7604c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 6
-  jumpForce: 12
+  speed: 7
+  jumpForce: 20
   groundCheck: {fileID: 1695490114226393566}
   groundDistance: 0.3
   groundLayer:
@@ -900,7 +900,7 @@ MonoBehaviour:
   movement: {fileID: -3979576838214846226}
   visuals: {fileID: 8260805260637375686}
   playerInputs: {fileID: -4270805543920203497}
-  speed: 5
+  speed: 7
   audioSource: {fileID: 4536261925985699810}
   playerRenderer: {fileID: 7190860703376971391}
   bullet: {fileID: 7877949268818018070, guid: 528dc975b2efab743b128186fb7b4571, type: 3}

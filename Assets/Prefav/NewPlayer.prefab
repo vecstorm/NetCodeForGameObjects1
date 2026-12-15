@@ -536,10 +536,10 @@ GameObject:
   - component: {fileID: -7478652968625373879}
   - component: {fileID: 4536261925985699810}
   - component: {fileID: -3979576838214846226}
-  - component: {fileID: 4164537751234471969}
   - component: {fileID: -4270805543920203497}
   - component: {fileID: -2300594335278598971}
   - component: {fileID: 8260805260637375686}
+  - component: {fileID: 6176486688291383949}
   m_Layer: 0
   m_Name: NewPlayer
   m_TagString: Untagged
@@ -884,28 +884,6 @@ MonoBehaviour:
     m_Bits: 64
   rotationSpeed: 360
   weaponAimPivot: {fileID: 2895291526167734643}
---- !u!114 &4164537751234471969
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5035874944366792459}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b3a0700670323a46aa8c677243e64a0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController1
-  ShowTopMostFoldoutHeaderGroup: 1
-  movement: {fileID: -3979576838214846226}
-  visuals: {fileID: 8260805260637375686}
-  speed: 5
-  audioSource: {fileID: 4536261925985699810}
-  playerRenderer: {fileID: 7190860703376971391}
-  bullet: {fileID: 7877949268818018070, guid: 528dc975b2efab743b128186fb7b4571, type: 3}
-  spawnPoint: {fileID: 3629044139519675752}
-  text: {fileID: 6268080230430547471}
-  pushForce: 5
 --- !u!114 &-4270805543920203497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -919,12 +897,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
   ShowTopMostFoldoutHeaderGroup: 1
-  playerController: {fileID: 4164537751234471969}
+  playerController: {fileID: 6176486688291383949}
   playerCamera: {fileID: 0}
   aimDistance: 100
   cameraController: {fileID: 8228346081439883691}
   pointToRayY: 0.6
-  cameraPivot: {fileID: 8813181870610930825}
 --- !u!114 &-2300594335278598971
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1023,6 +1000,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerVisuals
   playerRenderer: {fileID: 7190860703376971391}
+--- !u!114 &6176486688291383949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5035874944366792459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77f17107e0501964a97e190a71eb1fd8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  ShowTopMostFoldoutHeaderGroup: 1
+  movement: {fileID: -3979576838214846226}
+  visuals: {fileID: 8260805260637375686}
+  speed: 5
+  audioSource: {fileID: 4536261925985699810}
+  playerRenderer: {fileID: 7190860703376971391}
+  bullet: {fileID: 7877949268818018070, guid: 528dc975b2efab743b128186fb7b4571, type: 3}
+  spawnPoint: {fileID: 3629044139519675752}
+  text: {fileID: 6268080230430547471}
+  pushForce: 0
 --- !u!1 &6268080230430547471
 GameObject:
   m_ObjectHideFlags: 0

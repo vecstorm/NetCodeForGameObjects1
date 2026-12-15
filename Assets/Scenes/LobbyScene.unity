@@ -977,6 +977,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4990783809870161297, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
+--- !u!4 &181995959 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
+  m_PrefabInstance: {fileID: 1607714015}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &186669298
 GameObject:
   m_ObjectHideFlags: 0
@@ -1378,43 +1383,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 248950141}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 971444772}
-        m_TargetAssemblyTypeName: CanvasController, Assembly-CSharp
-        m_MethodName: SetCanvasActive
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 1972301010}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 971444772}
-        m_TargetAssemblyTypeName: CanvasController, Assembly-CSharp
-        m_MethodName: SetCanvasInactive
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 1786013583}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 971444772}
-        m_TargetAssemblyTypeName: CanvasController, Assembly-CSharp
-        m_MethodName: SetCanvasInactive
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 2074801553}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &248950141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2120,7 +2089,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 489632095}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalScale.x
@@ -2136,15 +2105,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.46
+      value: -32.0589
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.8800001
+      value: 0.1933099
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.664756
+      value: 2.343556
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2152,7 +2121,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalRotation.y
@@ -2160,7 +2129,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3235,6 +3204,8 @@ Transform:
   - {fileID: 644754874}
   - {fileID: 387484979}
   - {fileID: 1826957312}
+  - {fileID: 181995959}
+  - {fileID: 1422995306}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &494641055 stripped
@@ -6286,6 +6257,10 @@ MonoBehaviour:
   port: 7777
   InputPlayerName: {fileID: 1730365842}
   panelMainMenu: {fileID: 2074801553}
+  panelRegisterClient: {fileID: 1786013583}
+  panelLobbyClient: {fileID: 1972301010}
+  NamePlaceHolderClient: {fileID: 1787173866}
+  IpPlaceHolderClient: {fileID: 872427703}
   panelClientDisconnected: {fileID: 534649652}
 --- !u!4 &971444774
 Transform:
@@ -9344,18 +9319,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 971444772}
-        m_TargetAssemblyTypeName: CanvasController, Assembly-CSharp
-        m_MethodName: SetCanvasInactive
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 2146995562}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 2146995564}
         m_TargetAssemblyTypeName: HostNamePanel, Assembly-CSharp
         m_MethodName: ValidateName
@@ -9460,6 +9423,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3316765455478555192, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
+--- !u!4 &1422995306 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
+  m_PrefabInstance: {fileID: 381858836}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1423869464 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2300593632408891413, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
@@ -10226,7 +10194,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 489632095}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalScale.x
@@ -10242,15 +10210,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 15.12
+      value: -1.4789
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.88
+      value: 0.19331002
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10.52
+      value: 8.198801
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalRotation.w
@@ -10258,15 +10226,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f2977a129401cea4499ffb0be8a994eb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -14438,6 +14406,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HostNamePanel
   NameInputHost: {fileID: 890166863}
+  NamePlaceHolderHost: {fileID: 957104767}
 --- !u!114 &2146995565
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14589,6 +14558,4 @@ SceneRoots:
   - {fileID: 1357313280}
   - {fileID: 489632095}
   - {fileID: 1680566454}
-  - {fileID: 1607714015}
-  - {fileID: 381858836}
   - {fileID: 1002066706}

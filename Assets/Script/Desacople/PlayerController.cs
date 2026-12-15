@@ -5,7 +5,7 @@ using Unity.Collections;
 using Unity.Netcode.Components;
 using System.Collections;
 
-public class PlayerController1 : NetworkBehaviour
+public class PlayerController : NetworkBehaviour
 {
     
     [SerializeField] private PlayerMovement movement;
@@ -325,7 +325,19 @@ public class PlayerController1 : NetworkBehaviour
         }
 
 
-        movement.ApplySpeedBoost(multiplier, duration);
+        movement.ApplySpeedBoost(multiplier, duration); //Metodo para aplicar el power up de velocidad
+        //Hacemos este cambio en el script de PlayerMovement porque es donde esta el movimiento, esto es solo un controlador del player
+    }
+
+    public void ApplyJumpPowerUp(float multiplier, float duration)
+    {
+        if (!IsServer)
+            return;
+
+        if (movement == null)
+            return;
+
+        movement.ApplyJumpBoost(multiplier, duration);
     }
 
 

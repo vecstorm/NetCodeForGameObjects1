@@ -5,7 +5,7 @@ using Unity.Netcode;
 
 public class PlayerInput : NetworkBehaviour
 {
-    [SerializeField] private PlayerController1 playerController;
+    [SerializeField] private PlayerController playerController;
     [SerializeField] private Camera playerCamera;
     [SerializeField] private float aimDistance = 100f;
 
@@ -18,7 +18,7 @@ public class PlayerInput : NetworkBehaviour
     {
         if (playerController == null)
         {
-            playerController = GetComponent<PlayerController1>();
+            playerController = GetComponent<PlayerController>();
         }
     }
 

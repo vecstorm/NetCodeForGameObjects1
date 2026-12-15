@@ -27,7 +27,7 @@ public class BulletController : NetworkBehaviour
 	{
 		if (!IsServer) return;
 
-		if(other.TryGetComponent<PlayerController1>(out PlayerController1 hitPlayer))
+		if(other.TryGetComponent<PlayerController>(out PlayerController hitPlayer))
 		{
 
 			hitPlayer.DamageClientRpc();

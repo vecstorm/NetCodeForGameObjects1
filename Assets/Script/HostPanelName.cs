@@ -5,6 +5,9 @@ using TMPro;
 public class HostNamePanel : MonoBehaviour
 {
     [SerializeField] private TMP_InputField NameInputHost;
+    [SerializeField] private TextMeshProUGUI NamePlaceHolderHost;
+
+    
 
 
     public void ValidateName()//metodo que valida el nombre del host 
@@ -14,7 +17,12 @@ public class HostNamePanel : MonoBehaviour
         if (string.IsNullOrEmpty(playerName))
         {
             Debug.LogWarning("Introduce un nombre.");
-            return;
+
+            NamePlaceHolderHost.text = ("No has introducido nada");
+        }
+        else
+        {
+            gameObject.SetActive(false);
         }
 
         if (playerName.Length > 20)

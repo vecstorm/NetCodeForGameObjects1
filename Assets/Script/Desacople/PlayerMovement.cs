@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -8,9 +9,11 @@ public class PlayerMovement : MonoBehaviour
 
     private float originalSpeed;
     private Coroutine speedBoostCoroutine;
+    private Coroutine jumpBoostCoroutine;
 
     [Header("Jump")]
     [SerializeField] private float jumpForce = 3f;
+    private float originalJump;
 
     [Header("Ground Check")]
     [SerializeField] private Transform groundCheck;
@@ -40,6 +43,8 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
 
         originalSpeed = speed; //Seteamos la variable a la velocidad actual
+
+        originalJump = jumpForce;
     }
 
     //REcibe llos datos de los inputs pero no lee el teclado
@@ -136,23 +141,44 @@ public class PlayerMovement : MonoBehaviour
             StopCoroutine(speedBoostCoroutine);
         }
 
-        speedBoostCoroutine = StartCoroutine(
-            SpeedBoostCoroutine(multiplier, duration)
-        );
+        speedBoostCoroutine = StartCoroutine(SpeedBoostCoroutine(multiplier, duration));
     }
 
-    private IEnumerator SpeedBoostCoroutine(float multiplier, float duration)
+    private IEnumerator SpeedBoostCoroutine(float multiplier, float duration) //Controla cuanto dura el potenciador
     {
-        speed = originalSpeed * multiplier;
+        speed = originalSpeed * multiplier; //seteamos la variable de velocidad multiplciando la original por el multiplicador
 
+        yield return new WaitForSeconds(duration); //Espera los segundos que dura el power up
+
+        speed = originalSpeed; //seteamos la velocidad otra vez a la original
+
+        speedBoostCoroutine = null; //limpia la corrutina
+    }
+
+    // POWER UP JUMP
+
+    public void ApplyJumpBoost(float multiplier, float duration)
+    {
+        if (!simulationEnabled)
+            return;
+
+        if (jumpBoostCoroutine != null)
+        {
+            StopCoroutine(jumpBoostCoroutine);
+        }
+
+        jumpBoostCoroutine = StartCoroutine(JumpBoostCoroutine(multiplier, duration));
+    }
+
+    private IEnumerator JumpBoostCoroutine(float multiplier, float duration)
+    {
+        jumpForce = originalJump * multiplier;
 
         yield return new WaitForSeconds(duration);
 
-        speed = originalSpeed;
+        jumpForce = originalJump;
 
-
-        speedBoostCoroutine = null;
+        jumpBoostCoroutine = null;
     }
-
-
 }
+

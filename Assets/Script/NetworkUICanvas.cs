@@ -23,6 +23,11 @@ public class NetworkUICanvas : MonoBehaviour
     [SerializeField] private TMP_InputField InputPlayerName;
 
     [SerializeField] private GameObject panelMainMenu;
+    [SerializeField] private GameObject panelRegisterClient;
+    [SerializeField] private GameObject panelLobbyClient;
+
+    [SerializeField] private TextMeshProUGUI NamePlaceHolderClient;
+    [SerializeField] private TextMeshProUGUI IpPlaceHolderClient;
 
     private NetworkManager manager;
     private UnityTransport transport; //transporte de datos entre dispositivos
@@ -125,19 +130,45 @@ public class NetworkUICanvas : MonoBehaviour
 
         string ip = InputServerIP.text.Trim(); //se obtiene la ip que ha introducido el cliente eliminando espacios
 
-        if (string.IsNullOrEmpty(ip))
+        string playerName = InputPlayerName.text.Trim();
+
+        if (string.IsNullOrEmpty(ip) || string.IsNullOrEmpty(playerName))
         {
-            Debug.LogWarning("Introduce una IP.");
-            return;
+            Debug.LogWarning("No se ha introducido nada");
+
+            NamePlaceHolderClient.text = ("No has introducido el nombre");
+            IpPlaceHolderClient.text = ("No has introducido ninguna ip");
+
+            if (string.IsNullOrEmpty(playerName))
+            {
+                NamePlaceHolderClient.text = ("No has introducido el nombre");
+
+            }
+            else if (string.IsNullOrEmpty(ip))
+            {
+                IpPlaceHolderClient.text = ("No has introducido el ip");
+            }
+
+            if (!IPAddress.TryParse(ip, out IPAddress address) || address.AddressFamily != AddressFamily.InterNetwork)
+            {
+                IpPlaceHolderClient.text = "La IP introducida no es válida";
+                InputServerIP.text = "";
+            }
         }
-
-        transport.SetConnectionData(ip, port); //configuramos el transport para que se conecte a la ip que ha puesto el jugador
-
-        bool connected = manager.StartClient(); //se inicia el cliente
-
-        if (!connected)
+        else
         {
-            Debug.LogError("No se ha podido iniciar el cliente.");
+            panelRegisterClient.SetActive(false);
+            panelLobbyClient.SetActive(true);
+            panelMainMenu.SetActive(false);
+
+            transport.SetConnectionData(ip, port); //configuramos el transport para que se conecte a la ip que ha puesto el jugador
+
+            bool connected = manager.StartClient(); //se inicia el cliente
+
+            if (!connected)
+            {
+                Debug.LogError("No se ha podido iniciar el cliente.");
+            }
         }
     }
 
